@@ -1,0 +1,36 @@
+:root {
+  --bg: #F7EFE2; --surface: #FFFBF2; --text: #2A211B; --muted: #6B5D50;
+  --line: #E2D3BC; --accent: #A8201A; --border: #FFFBF2;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #1E1A1C; --surface: #2B2528; --text: #F4EADB; --muted: #B9AB9A; --line: #453B3D; --accent: #FF9A85; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+.border { height: 30px; border-block: 4px solid var(--border); background: var(--border) url(border.svg) center / auto 100% repeat-x; }
+main { max-width: 720px; margin: 0 auto; padding: 32px 16px 64px; }
+header { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+header img { width: 56px; height: 56px; border-radius: 13px; }
+header a { color: var(--text); text-decoration: none; font-weight: 700; font-size: 20px; }
+h1 { font-size: 32px; line-height: 1.2; margin: 0 0 8px; text-wrap: balance; }
+h2 { font-size: 20px; margin: 32px 0 6px; }
+p { margin: 0 0 12px; }
+a { color: var(--accent); }
+.muted { color: var(--muted); }
+.langs { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 14px; color: var(--muted); margin: 0 0 28px; }
+.langs strong { color: var(--text); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; margin: 20px 0; }
+.shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 28px 0; }
+.shots button { cursor: zoom-in; }
+.shots button, .large button { display: block; padding: 0; border: 0; border-radius: 20px; background: none; }
+.shots button, .shots img { border-radius: 12px; }
+.shots img, .large img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.large img { border-radius: 20px; }
+.large { width: min(100vw - 24px, 600px); max-height: 100dvh; margin: 0 auto; padding: 12px 0; border: 0; background: none; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+.large::backdrop { background: rgb(20 16 18 / 85%); }
+.large button { width: 100%; cursor: zoom-out; }
+nav { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 15px; }
+.card h2:first-child { margin-top: 0; }
+.card p:last-child { margin-bottom: 0; }
